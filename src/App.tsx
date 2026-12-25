@@ -11,6 +11,7 @@ import { ChristmasUniverseScene } from './components/ChristmasUniverseScene';
 import { SnowParticleSystem } from './components/SnowParticleSystem';
 import { CameraController } from './components/CameraController';
 import { PhotoViewer } from './components/PhotoViewer';
+import { BackgroundMusic } from './components/BackgroundMusic';
 
 export const App: React.FC = () => {
   const [mode, setMode] = useState<SceneMode>('tree');
@@ -119,6 +120,7 @@ export const App: React.FC = () => {
 
         <footer className="hud-footer" style={{ justifyContent: 'flex-end' }}>
           <div className="hud-actions">
+            <BackgroundMusic pausedForVideo={selectedMemory?.mediaType === 'video'} />
             {mode === 'tree' && (
               <button className="hud-btn hud-btn-primary" onClick={enterUniverse}>
                 Mở Thế Giới Kỷ Niệm
